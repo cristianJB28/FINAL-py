@@ -1,0 +1,41 @@
+{% extends 'gestion/base.html' %}
+
+{% block titulo %}Materias Registradas{% endblock %}
+
+{% block contenido %}
+<h2>Materias Registradas</h2>
+<a href="{% url 'crear_materia' %}">+ Agregar Materia</a>
+<br><br>
+
+{% if materias %}
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>Créditos</th>
+            <th>Profesor</th>
+            <th>Carrera</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for m in materias %}
+        <tr>
+            <td>{{ m.codigo }}</td>
+            <td>{{ m.nombre }}</td>
+            <td>{{ m.creditos }}</td>
+            <td>{{ m.profesor.nombre }}</td>
+            <td>{{ m.carrera.nombre }}</td>
+            <td>
+                <a href="{% url 'editar_materia' m.pk %}">Editar</a> |
+                <a href="{% url 'eliminar_materia' m.pk %}">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay materias registradas.</p>
+{% endif %}
+{% endblock %}

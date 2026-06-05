@@ -1,0 +1,47 @@
+{% extends 'gestion/base.html' %}
+
+{% block titulo %}Estudiantes Registrados{% endblock %}
+
+{% block contenido %}
+<h2>Estudiantes Registrados</h2>
+<a href="{% url 'crear_estudiante' %}">+ Agregar Estudiante</a>
+<br><br>
+
+{% if estudiantes %}
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Cédula</th>
+            <th>Nombre Completo</th>
+            <th>Carrera</th>
+            <th>Semestre Actual</th>
+            <th>Detalles</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in estudiantes %}
+        <tr>
+            <td>{{ e.cedula }}</td>
+            <td>{{ e.nombre }}</td>
+            <td>{{ e.carrera.nombre }}</td>
+            <td>
+                {% if e.semestre_actual %}
+                    {{ e.semestre_actual.nombre }}
+                {% else %}
+                    No matriculado
+                {% endif %}
+            </td>
+            <td><a href="{% url 'detalle_estudiante' e.pk %}">Ver Notas</a></td>
+            <td>
+                <a href="{% url 'editar_estudiante' e.pk %}">Editar</a> |
+                <a href="{% url 'eliminar_estudiante' e.pk %}">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay estudiantes registrados.</p>
+{% endif %}
+{% endblock %}

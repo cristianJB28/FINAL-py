@@ -1,0 +1,52 @@
+{% extends 'gestion/base.html' %}
+
+{% block titulo %}Inicio - Panel Principal{% endblock %}
+
+{% block contenido %}
+<h2>Panel de Control</h2>
+
+<h3>Acciones Rápidas</h3>
+<ul>
+    <li><a href="{% url 'crear_carrera' %}">+ Nueva Carrera</a></li>
+    <li><a href="{% url 'crear_profesor' %}">+ Nuevo Profesor</a></li>
+    <li><a href="{% url 'crear_materia' %}">+ Nueva Materia</a></li>
+    <li><a href="{% url 'crear_semestre' %}">+ Nuevo Semestre</a></li>
+    <li><a href="{% url 'crear_estudiante' %}">+ Nuevo Estudiante</a></li>
+    <li><a href="{% url 'crear_nota' %}">+ Registrar Nota</a></li>
+</ul>
+
+<h3>Resumen</h3>
+<ul>
+    <li>Estudiantes: {{ total_estudiantes }}</li>
+    <li>Profesores: {{ total_profesores }}</li>
+    <li>Materias: {{ total_materias }}</li>
+    <li>Carreras: {{ total_carreras }}</li>
+</ul>
+
+<h3>Semestres</h3>
+<p><b>Recaudo Total Estimado:</b> ${{ recaudo_estimado|floatformat:2 }}</p>
+
+{% if semestres %}
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Semestre</th>
+            <th>Precio Inscripción</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in semestres %}
+        <tr>
+            <td>{{ s.nombre }}</td>
+            <td>${{ s.precio }}</td>
+            <td>{% if s.activo %}ACTIVO{% else %}INACTIVO{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay semestres registrados.</p>
+{% endif %}
+
+{% endblock %}

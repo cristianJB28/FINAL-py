@@ -1,0 +1,47 @@
+{% extends 'gestion/base.html' %}
+
+{% block titulo %}Calificaciones{% endblock %}
+
+{% block contenido %}
+<h2>Registro de Calificaciones</h2>
+<a href="{% url 'crear_nota' %}">+ Ingresar Nota</a>
+<br><br>
+
+{% if notas %}
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Estudiante</th>
+            <th>Materia</th>
+            <th>Semestre</th>
+            <th>N1</th>
+            <th>N2</th>
+            <th>N3</th>
+            <th>Promedio</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for n in notas %}
+        <tr>
+            <td>{{ n.estudiante.nombre }}</td>
+            <td>{{ n.materia.nombre }}</td>
+            <td>{{ n.semestre.nombre }}</td>
+            <td>{{ n.nota1 }}</td>
+            <td>{{ n.nota2 }}</td>
+            <td>{{ n.nota3 }}</td>
+            <td><b>{{ n.promedio }}</b></td>
+            <td>{{ n.estado }}</td>
+            <td>
+                <a href="{% url 'editar_nota' n.pk %}">Editar</a> |
+                <a href="{% url 'eliminar_nota' n.pk %}">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay calificaciones registradas.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block titulo %}Sistema Universitario{% endblock %}</title>
+</head>
+<body>
+    <hr>
+    <b>SISTEMA DE GESTIÓN UNIVERSITARIA</b> |
+    <a href="{% url 'inicio' %}">Inicio</a> |
+    <a href="{% url 'lista_carreras' %}">Carreras</a> |
+    <a href="{% url 'lista_profesores' %}">Profesores</a> |
+    <a href="{% url 'lista_materias' %}">Materias</a> |
+    <a href="{% url 'lista_semestres' %}">Semestres</a> |
+    <a href="{% url 'lista_estudiantes' %}">Estudiantes</a> |
+    <a href="{% url 'lista_notas' %}">Notas</a>
+    <hr>
+
+    {% if messages %}
+        <ul style="color: blue;">
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% block contenido %}{% endblock %}
+
+    <hr>
+    <small>Sistema Universitario - Desarrollado con Django (Proyecto Parcial)</small>
+</body>
+</html>

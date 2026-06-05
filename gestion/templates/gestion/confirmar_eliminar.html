@@ -1,0 +1,16 @@
+{% extends 'gestion/base.html' %}
+
+{% block titulo %}Confirmar Eliminación{% endblock %}
+
+{% block contenido %}
+<h2>Confirmar Eliminación</h2>
+<p>¿Estás seguro de que deseas eliminar este registro?</p>
+<p><b>{{ objeto }}</b></p>
+<p><i>Esta acción no se puede deshacer.</i></p>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="submit" value="Sí, Eliminar">
+    <a href="{% url volver %}">Cancelar</a>
+</form>
+{% endblock %}

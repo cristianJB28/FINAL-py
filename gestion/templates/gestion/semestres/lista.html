@@ -1,0 +1,37 @@
+{% extends 'gestion/base.html' %}
+
+{% block titulo %}Semestres Registrados{% endblock %}
+
+{% block contenido %}
+<h2>Semestres Registrados</h2>
+<a href="{% url 'crear_semestre' %}">+ Agregar Semestre</a>
+<br><br>
+
+{% if semestres %}
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in semestres %}
+        <tr>
+            <td>{{ s.nombre }}</td>
+            <td>${{ s.precio }}</td>
+            <td>{% if s.activo %}ACTIVO{% else %}INACTIVO{% endif %}</td>
+            <td>
+                <a href="{% url 'editar_semestre' s.pk %}">Editar</a> |
+                <a href="{% url 'eliminar_semestre' s.pk %}">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay semestres registrados.</p>
+{% endif %}
+{% endblock %}

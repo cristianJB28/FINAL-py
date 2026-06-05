@@ -1,0 +1,37 @@
+{% extends 'gestion/base.html' %}
+
+{% block titulo %}Carreras Registradas{% endblock %}
+
+{% block contenido %}
+<h2>Carreras Registradas</h2>
+<a href="{% url 'crear_carrera' %}">+ Agregar Carrera</a>
+<br><br>
+
+{% if carreras %}
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Duración (semestres)</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in carreras %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.nombre }}</td>
+            <td>{{ c.duracion_semestres }}</td>
+            <td>
+                <a href="{% url 'editar_carrera' c.pk %}">Editar</a> |
+                <a href="{% url 'eliminar_carrera' c.pk %}">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay carreras registradas.</p>
+{% endif %}
+{% endblock %}

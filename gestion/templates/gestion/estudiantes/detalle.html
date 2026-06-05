@@ -1,0 +1,59 @@
+{% extends 'gestion/base.html' %}
+
+{% block titulo %}Expediente: {{ estudiante.nombre }}{% endblock %}
+
+{% block contenido %}
+<a href="{% url 'lista_estudiantes' %}"><- Volver al listado</a>
+
+<h2>Detalle del Estudiante</h2>
+<ul>
+    <li><b>Nombre:</b> {{ estudiante.nombre }}</li>
+    <li><b>Cédula:</b> {{ estudiante.cedula }}</li>
+    <li><b>Carrera:</b> {{ estudiante.carrera.nombre }}</li>
+    <li><b>Semestre Actual:</b> 
+        {% if estudiante.semestre_actual %}
+            {{ estudiante.semestre_actual.nombre }} - ${{ estudiante.semestre_actual.precio }}
+        {% else %}
+            No matriculado
+        {% endif %}
+    </li>
+</ul>
+
+<h3>Historial de Notas</h3>
+<a href="{% url 'crear_nota' %}">+ Registrar Nueva Nota</a>
+<br><br>
+
+{% if notas %}
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Materia</th>
+            <th>Profesor</th>
+            <th>Semestre</th>
+            <th>N1</th>
+            <th>N2</th>
+            <th>N3</th>
+            <th>Promedio</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for n in notas %}
+        <tr>
+            <td>{{ n.materia.nombre }} ({{ n.materia.codigo }})</td>
+            <td>{{ n.materia.profesor.nombre }}</td>
+            <td>{{ n.semestre.nombre }}</td>
+            <td>{{ n.nota1 }}</td>
+            <td>{{ n.nota2 }}</td>
+            <td>{{ n.nota3 }}</td>
+            <td><b>{{ n.promedio }}</b></td>
+            <td>{{ n.estado }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Este estudiante no tiene notas registradas.</p>
+{% endif %}
+
+{% endblock %}
